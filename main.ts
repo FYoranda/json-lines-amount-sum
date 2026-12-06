@@ -1,7 +1,9 @@
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
-const name = readdirSync('/input')[0];
-const buf = readFileSync('/input/' + name);
+const inDir = process.env.MAKEFUN_INPUT_DIR ?? '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+const name = readdirSync(inDir).find((f) => f.endsWith('.in'))!;
+const buf = readFileSync(inDir + '/' + name);
 const out = name.replace(/\.in$/, '') + '.out';
 const n = buf.length;
 
@@ -93,4 +95,4 @@ while (pos < n) {
   pos = end + 1;
 }
 
-writeFileSync('/output/' + out, total.toString() + ' ' + count + '\n');
+writeFileSync(outDir + '/' + out, total.toString() + ' ' + count + '\n');
